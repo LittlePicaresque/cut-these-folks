@@ -36,6 +36,8 @@ Compare the checksum of your file with its line in `SHA256SUMS`. Windows: `Get-F
 
 You are responsible for having the right to rework the pictures you use.
 
+The code is readable, so that you can check the program before you use it. It is not open source: do not copy it into other projects or make changed versions. The full terms are in `LICENSE`.
+
 ---
 
 **Po polsku:** pierwsza publiczna wersja próbna. Pobierz plik `.html` i otwórz go w przeglądarce, niczego nie instalujesz. PNG bez tła i scena to część gotowa, figurki 3D to eksperyment. Opis, sprawdzanie sumy kontrolnej i licencja: [README po polsku](https://github.com/LittlePicaresque/cut-these-folks/blob/main/README.pl.md).
