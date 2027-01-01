@@ -1,0 +1,3 @@
+# GitHub Sponsor button (enable in Settings -> General -> Features -> Sponsorships).
+# Uses `custom` with a full URL (`buy_me_a_coffee` accepts only a BMC username).
+custom: ['https://linktr.ee/littlepicaresque']
