@@ -1,0 +1,66 @@
+# Prepares a release as a DRAFT: Actions, "Prepare release", Run workflow. Nobody sees a draft until the owner publishes it.
+# The program and the licences are already in this repository. The run copies them, compares them with the checksums in
+# .github/release/SHA256SUMS, where the name of the program file also gives the version, and adds the text of
+# .github/release/notes.md. It runs no code of this repository and uses no third-party actions.
+name: Prepare release
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    name: Check the files and make a draft
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions:
+      contents: write # create the draft release and upload its files
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Get the files of this commit
+        run: |
+          set -euo pipefail
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then echo "::error::Run this on the branch main, not on $GITHUB_REF."; exit 1; fi
+          mkdir src out
+          gh api "repos/$GH_REPO/tarball/$GITHUB_SHA" > src.tar.gz
+          tar -xzf src.tar.gz -C src --strip-components=1
+
+      - name: Compare them with the expected checksums
+        run: |
+          set -euo pipefail
+          VERSION=$(sed -nE 's/^[0-9a-f]{64}  cut-these-folks-([0-9]+\.[0-9]+\.[0-9]+(-(alpha|beta|rc)\.[0-9]+)?)\.html$/\1/p' src/.github/release/SHA256SUMS)
+          if [ -z "$VERSION" ] || [ "$(printf '%s\n' "$VERSION" | wc -l)" -ne 1 ]; then echo "::error::SHA256SUMS must name exactly one file cut-these-folks-<version>.html."; exit 1; fi
+          cp src/index.html "out/cut-these-folks-$VERSION.html"
+          cp src/LICENSE src/THIRD-PARTY-NOTICES.txt out/
+          (cd out && LC_ALL=C sha256sum -- LICENSE THIRD-PARTY-NOTICES.txt "cut-these-folks-$VERSION.html") > SHA256SUMS
+          if ! diff src/.github/release/SHA256SUMS SHA256SUMS; then echo "::error::The files differ from the tested ones (.github/release/SHA256SUMS). Nothing was prepared."; exit 1; fi
+          mv SHA256SUMS out/
+          if ! grep -qF "cut-these-folks-$VERSION.html" src/.github/release/notes.md; then echo "::error::.github/release/notes.md does not name version $VERSION."; exit 1; fi
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      - name: Make the draft
+        run: |
+          set -euo pipefail
+          TAG="v$VERSION"
+          OLD=$(gh api "repos/$GH_REPO/releases?per_page=100" --jq '.[].tag_name')
+          if grep -qxF "$TAG" <<< "$OLD"; then echo "::error::A release or a draft $TAG is already there. To make it again, first delete the draft."; exit 1; fi
+          TAGS=$(gh api "repos/$GH_REPO/git/matching-refs/tags/$TAG" --jq '.[].ref')
+          if grep -qxF "refs/tags/$TAG" <<< "$TAGS"; then echo "::error::The tag $TAG is already there."; exit 1; fi
+          KIND=()
+          if [[ "$VERSION" == *-* ]]; then KIND=(--prerelease); fi
+          URL=$(gh release create "$TAG" out/* --draft "${KIND[@]}" --target "$GITHUB_SHA" --title "Cut These Folks $VERSION" --notes-file src/.github/release/notes.md)
+          {
+            echo "### Draft of $TAG is ready"
+            echo "[Open the draft]($URL), check it and press **Publish release**."
+            echo
+            echo '```'
+            cat out/SHA256SUMS
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
