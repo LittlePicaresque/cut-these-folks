@@ -16,6 +16,8 @@ Cut These Folks powstał dla osób, które grają w RPG przez internet, przede w
 
 **To pierwsza publiczna wersja próbna, 0.1.0-beta.1.** Gotową częścią jest PNG i scena. Figurki 3D to eksperyment. Najlepiej wychodzi jedna stojąca postać widziana z przodu.
 
+**Dlaczego to repozytorium jest publiczne:** ze względów bezpieczeństwa. Kod gotowego programu da się przeczytać, więc każdy może sprawdzić, co robi, zanim go użyje. Publiczny nie znaczy open source: [licencja](#licencja-prostymi-słowami) nie pozwala kopiować ani zmieniać kodu.
+
 ## Zacznij w minutę
 1. Uruchom program z linku powyżej. Możesz też otworzyć [listę wydań](https://github.com/LittlePicaresque/cut-these-folks/releases), wybrać najnowsze, czyli pierwsze od góry, pobrać plik z końcówką `.html` i otworzyć go w przeglądarce. Niczego nie instalujesz.
 2. Upuść obraz na matę albo wybierz **Wypróbuj na przykładzie**.
@@ -173,9 +175,10 @@ Problem z bezpieczeństwem? Nie zgłaszaj go publicznie. Użyj **Security → Re
   > Made with Cut These Folks by LittlePicaresque: https://linktr.ee/littlepicaresque
 
   Gdy udostępniasz za darmo, wystarczy ta linijka bez adresu albo oznaczenie autora. Gra ze znajomymi nie wymaga podpisu.
-- **Przekazuj program dalej** za darmo i bez zmian. Nie sprzedawaj go, nie przerabiaj i nie usuwaj jego nazwy.
+- **Przekazuj program dalej** za darmo i bez zmian. Nie sprzedawaj go i nie usuwaj jego nazwy.
+- **Czytaj kod**, ale nie kopiuj go ani jego części do innych projektów i nie twórz na jego podstawie zmienionych lub pochodnych wersji, ręcznie ani żadnym narzędziem, także AI.
 
-To skrót, a pełne warunki są w pliku [LICENSE](LICENSE) (po angielsku). Kod w pliku możesz przeczytać, ale nie jest to projekt open source: w tym repozytorium jest gotowy program, a nie jego pliki robocze. Krój pisma i obrazy z ekranu startowego są opisane w [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) i [ASSETS.md](ASSETS.md).
+To skrót, a pełne warunki są w pliku [LICENSE](LICENSE) (po angielsku). To nie jest projekt open source: w tym repozytorium jest gotowy program, a nie jego pliki robocze. Krój pisma i obrazy z ekranu startowego są opisane w [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) i [ASSETS.md](ASSETS.md).
 
 ## Jak powstał
 Pomysł i decyzje należą do LittlePicaresque, podobnie jak próby programu. Kod powstał z pomocą asystentów AI, którzy też go testują. Sam program działa bez AI: wycina i buduje figurki zwykłymi obliczeniami na Twoim komputerze. Nie ma w nim obrazów wygenerowanych przez AI.

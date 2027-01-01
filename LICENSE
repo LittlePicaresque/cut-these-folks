@@ -3,7 +3,7 @@ Copyright (c) 2026 LittlePicaresque
 
 In short: use the program for free, also to earn money. When you sell or publish
 what you made with it, say that you used it. Private use needs no credit. Do not
-sell or change the program itself.
+sell or change the program itself, and do not use its code in other projects.
 The full terms are below.
 
 1. What this licence covers
@@ -13,12 +13,15 @@ with it. All rights that this licence does not grant are reserved.
 2. What you may do, free of charge
 - Use the program for any purpose, private or commercial.
 - Make copies of it for yourself.
+- Read the code of the program and check what it does.
 - Share complete, unchanged copies free of charge, together with this licence.
 
 3. What you may not do
 - Sell or rent the program itself, or give access to it as a part of a paid
   product or service. Making works for clients with it is allowed.
-- Change the program, or publish a changed version of it.
+- Copy the code of the program, or any part of it, into other projects.
+- Change the program, or make changed or derived versions based on it, by hand
+  or with any tool, including AI.
 - Remove or hide the name of the program, its author or this licence.
 Rights that the law gives you and that no licence can take away stay yours.
 

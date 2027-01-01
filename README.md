@@ -16,6 +16,8 @@ Cut These Folks is made for people who play tabletop role-playing games online, 
 
 **This is a first public beta, 0.1.0-beta.1.** The PNG and the scene are the finished part. The 3D figures are an experiment. They work best for one standing character seen from the front.
 
+**Why this repository is public:** for security. The code of the finished program is readable, so that anyone can check what it does before using it. Public does not mean open source: the [licence](#licence-in-plain-words) does not allow copying or changing the code.
+
 ## Start in a minute
 1. Open the program with the link above. Or open the [list of releases](https://github.com/LittlePicaresque/cut-these-folks/releases), take the newest one at the top, download the file that ends with `.html` and open it in a browser. There is nothing to install.
 2. Drop a picture on the mat, or choose **Try it on a sample**.
@@ -173,9 +175,10 @@ Found a security problem? Do not open a public issue. Use **Security → Report 
   > Made with Cut These Folks by LittlePicaresque: https://linktr.ee/littlepicaresque
 
   When you share for free, the line without the address or a tag of the author is enough. Playing with your group needs no credit.
-- **Pass the program on** for free and unchanged. Do not sell it, change it or remove its name.
+- **Pass the program on** for free and unchanged. Do not sell it or remove its name.
+- **Read the code**, but do not copy it or any part of it into other projects, and do not make changed or derived versions, by hand or with any tool, including AI.
 
-This is a summary, and the full terms are in [LICENSE](LICENSE). You can read the code in the file, but this is not an open source project: this repository holds the finished program and not its working files. The font and the pictures on the start screen are listed in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) and [ASSETS.md](ASSETS.md).
+This is a summary, and the full terms are in [LICENSE](LICENSE). This is not an open source project: this repository holds the finished program and not its working files. The font and the pictures on the start screen are listed in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) and [ASSETS.md](ASSETS.md).
 
 ## How it was made
 The idea and the decisions are LittlePicaresque's, who also tries the program out. The code was written with the help of AI assistants, and they test it too. The program itself runs without AI: it cuts out and builds figures with ordinary calculations on your computer. It contains no AI-generated pictures.
